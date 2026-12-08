@@ -1,5 +1,4 @@
-// Live via Loop (REN-2916, pristine docs/picks/ren-2916-loop-live/ALPHA-SLICE.md, which wins over CHANNEL.md for the
-// alpha): the extension's end of the native-messaging channel to Impeccable Loop. While a window whose active tab is the
+// Live via Loop (REN-2916; its alpha slice wins over CHANNEL.md for the alpha): the extension's end of the native-messaging channel to Impeccable Loop. While a window whose active tab is the
 // person's own app on a loopback host has focus, and Live is theirs (Pro, offered, `live:generate`), the worker opens
 // the channel and proves the account through our server; only then does Loop hear where the window is and what the page
 // shows. Loop takes the tab over only where the person's own designer is bound (`own`, for one snapshot it was sent);
@@ -180,7 +179,7 @@ export function serveLoop({ session, chosen, issuer, live, start, notice = () =>
       const before = mine.phase === 'hello' && !mine.heard;
       close(mine.phase === 'welcomed' ? 0 : ABSENT_MS);
       if (!before) return;
-      // Not installed; or installed and exited at once, which Loop's helper does when Loop isn't running (loop-mac).
+      // Not installed; or installed and exited at once, which Loop's helper does when Loop isn't running.
       // Any other failure (forbidden, a helper that hangs) is nothing we can name a fix for: said by no one.
       if (/not found/i.test(error)) void absent(at);
       else if (/exited/i.test(error)) say({ loop: 'closed' });
@@ -266,7 +265,7 @@ export function serveLoop({ session, chosen, issuer, live, start, notice = () =>
     }
     if (mine.phase !== 'welcomed') { close(REFUSED_MS); return; }
     // Loop's word on the designer for the page in front. With none bound its line never takes the page, so the pill says
-    // it; one waiting for the person's Use is on Loop's line already (loop-mac), and so is a ready one.
+    // it; one waiting for the person's Use is on Loop's line already, and so is a ready one.
     if (m.type === 'designer') {
       if (!str(m.origin, 300) || !['none', 'asking', 'ready'].includes(m.designer)) return;
       say(m.designer === 'none' ? { designer: 'none', origin: m.origin } : null);
@@ -396,7 +395,7 @@ export function serveLoop({ session, chosen, issuer, live, start, notice = () =>
         queueMicrotask(() => { if (conn === mine) post({ type: 'keep', txId, op: 'remove', drawId: null, variantId: null, element: { name: String(element.name ?? '').slice(0, 120), html: element.html, css: String(element.css ?? '') }, source }); });
       }
       // Keep goes to the designer once the person's Keep is acknowledged: one transaction, for the draw it was asked for.
-      // Instant's version is the designer's to write (loop-mac: op apply): the version itself, capped as a draw is.
+      // Instant's version is the designer's to write (Loop's op apply): the version itself, capped as a draw is.
       if (outcome === 'done' && m.kind === 'keep' && engine === 'instant') {
         const element = answer.element;
         const txId = uuid();
